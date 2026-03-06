@@ -8,4 +8,21 @@ def softmax(x):
 
 # implementacao do scaled dot-product attention
 def scaled_dot_product_attention(Q, K, V):
-    pass
+    d_k = K.shape[-1]
+    print(f"d_k = {d_k}")
+
+    # produto escalar entre Q e K transposta
+    produto_escalar = Q @ K.T
+
+    # divide pela raiz de d_k pra estabilizar os gradientes
+    scores = produto_escalar / np.sqrt(d_k)
+    print(f"scores shape: {scores.shape}")
+
+    # softmax em cada linha separadamente
+    pesos = softmax(scores)
+    print(f"pesos de atenção shape: {pesos.shape}")
+
+    saida = pesos @ V
+    print(f"saída shape: {saida.shape}")
+
+    return saida

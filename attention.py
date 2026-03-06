@@ -26,3 +26,15 @@ def scaled_dot_product_attention(Q, K, V):
     print(f"saída shape: {saida.shape}")
 
     return saida
+
+
+if __name__ == "__main__":
+    # matrizes ficticias com 4 tokens e dimensao 8
+    Q = np.random.randn(4, 8)
+    K = np.random.randn(4, 8)
+    V = np.random.randn(4, 8)
+
+    resultado = scaled_dot_product_attention(Q, K, V)
+
+    print("\nSaída (primeiros valores):")
+    print(resultado[:2])

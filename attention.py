@@ -36,5 +36,6 @@ if __name__ == "__main__":
 
     resultado = scaled_dot_product_attention(Q, K, V)
 
-    print("\nSaída (primeiros valores):")
+    print(f"\nSaída (primeiros valores):")
     print(resultado[:2])
+    print(f"\nShape final: {resultado.shape}")

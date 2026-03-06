@@ -34,6 +34,8 @@ def teste_softmax_soma_um():
         print(f"✗ Teste 2 falhou: softmax nao ta somando 1, somas = {somas}")
 
 if __name__ == "__main__":
+    print("=== rodando testes ===\n")
     teste_shape()
+    print()
     teste_softmax_soma_um()
-    print("Todos os testes passaram!")
+    print("\nTodos os testes passaram!")
